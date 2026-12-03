@@ -1,7 +1,7 @@
 # Validates this repository's Renovate presets with Renovate's own validator.
 #
 # `default.json` and `pinning.json` are consumed org-wide via
-# `extends: ["github>netresearch/renovate-config"]`. A typo here reaches every
+# `extends: ["github>lufox-digital/renovate-config"]`. A typo here reaches every
 # consuming repository on its next Renovate run, with nothing in between to
 # catch it — Renovate resolves the preset at runtime and simply errors out per
 # repo. This job is that missing gate: it fails on unparseable JSON, on an
