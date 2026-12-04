@@ -22,7 +22,7 @@ In each repository's `renovate.json`, replace the default preset:
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>netresearch/renovate-config"
+    "github>lufox-digital/renovate-config"
   ]
 }
 ```
@@ -41,7 +41,7 @@ The default preset does not pin. A repo that wants Renovate to maintain third-pa
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>netresearch/renovate-config:pinning"]
+  "extends": ["github>lufox-digital/renovate-config:pinning"]
 }
 ```
 
