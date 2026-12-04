@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Netresearch defaults + SHA-pin third-party GitHub Actions, never org-owned (netresearch/**). See the SHA-pinning-policy ADR in netresearch/.github.",
+  "description": "Lufox defaults + SHA-pin third-party GitHub Actions, never org-owned (lufox-digital/**). See the SHA-pinning-policy ADR in lufox-digital/.github.",
   "extends": [
     "github>lufox-digital/renovate-config",
     "helpers:pinGitHubActionDigests"

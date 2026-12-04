@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Netresearch org-wide Renovate defaults",
+  "description": "Lufox org-wide Renovate defaults",
   "extends": [
     "config:recommended"
   ],

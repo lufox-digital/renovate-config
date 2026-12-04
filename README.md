@@ -1,6 +1,6 @@
 # renovate-config
 
-Org-wide Renovate shared configuration preset for Netresearch.
+Org-wide Renovate shared configuration preset for Lufox.
 
 ## What this provides
 
@@ -31,12 +31,12 @@ This replaces `"config:recommended"` (which is already included in this preset).
 
 ## GitHub Actions pinning
 
-Org policy (see the [SHA-Pinning Policy ADR](https://github.com/netresearch/.github/blob/main/docs/design/sha-pinning-policy.md)):
+Org policy (see the [SHA-Pinning Policy ADR](https://github.com/lufox-digital/.github/blob/main/docs/design/sha-pinning-policy.md)):
 
 - **Third-party actions** are pinned to a full commit SHA.
-- **Org-owned resources** (`netresearch/**` actions and reusable workflows) are referenced by branch (`@main`), never SHA-pinned, so first-party fixes reach every consumer without a digest-bump PR per repo.
+- **Org-owned resources** (`lufox-digital/**` actions and reusable workflows) are referenced by branch (`@main`), never SHA-pinned, so first-party fixes reach every consumer without a digest-bump PR per repo.
 
-The default preset does not pin. A repo that wants Renovate to maintain third-party SHA pins extends the `:pinning` sub-preset, which bundles `helpers:pinGitHubActionDigests` with the `netresearch/**` exemption already applied last (so the exemption always wins):
+The default preset does not pin. A repo that wants Renovate to maintain third-party SHA pins extends the `:pinning` sub-preset, which bundles `helpers:pinGitHubActionDigests` with the `lufox-digital/**` exemption already applied last (so the exemption always wins):
 
 ```json
 {
