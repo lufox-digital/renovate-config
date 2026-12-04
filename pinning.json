@@ -9,7 +9,7 @@
     {
       "description": "Org-owned reusable workflows/actions track @main and are never SHA-pinned. This rule is applied after helpers:pinGitHubActionDigests inside this preset, so it wins (Renovate applies the last matching rule).",
       "matchManagers": ["github-actions"],
-      "matchPackageNames": ["netresearch/**", "lufox-digital/**"],
+      "matchPackageNames": ["lufox-digital/**"],
       "pinDigests": false
     }
   ]
