@@ -90,6 +90,13 @@
       "groupName": "digest updates",
       "groupSlug": "digest-updates",
       "schedule": ["* 0-4 * * 1"]
+    },
+    {
+      "description": "The php constraint in composer.json is a support decision, not a dependency update. It states which PHP versions a package is built and tested against, so changing it belongs to release planning together with the CI matrix, like the TYPO3 and PHPUnit majors above. Renovate treats it as an ordinary dependency and the automerge rule above merges the result: lufox-digital/config-fields-m2#23 replaced ~8.3.0||~8.4.0||~8.5.0 with the exact version 8.6.0 two minutes after #22 had restored the range on 2026-12-14, so the package required PHP 8.6.0 and nothing else (#19 had done the same on 2026-11-26). sdk-api-central-station#44 and sdk-api-universal-messenger#6 moved their upper bounds the same way. Every php update now waits on the dependency dashboard and never automerges.",
+      "matchManagers": ["composer"],
+      "matchDepNames": ["php"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
