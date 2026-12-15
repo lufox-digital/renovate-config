@@ -67,11 +67,8 @@ jobs:
         # These two files are repo-level shared presets, so they must be
         # validated as repo config.
         #
-        # `--strict` is deliberately NOT set yet: it also fails on a needed
-        # config migration, and `default.json` still uses the pre-migration
-        # `stabilityDays` spelling of `minimumReleaseAge`. Renaming that option
-        # changes the org-wide preset and belongs in its own change; add
-        # `--strict` here once it has landed.
+        # `--strict` also fails on a needed config migration, so a deprecated
+        # option spelling cannot return to the org-wide presets unnoticed.
         run: >-
           npx --yes --package "renovate@${RENOVATE_VERSION}"
-          renovate-config-validator --no-global default.json pinning.json
+          renovate-config-validator --strict --no-global default.json pinning.json
