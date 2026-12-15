@@ -4,7 +4,7 @@
   "extends": [
     "config:recommended"
   ],
-  "stabilityDays": 3,
+  "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "platformCommit": "enabled",
   "pre-commit": {
@@ -36,18 +36,18 @@
       "allowedVersions": "!/^(1\\.14\\.1|0\\.30\\.4)$/"
     },
     {
-      "description": "Automerge everything that does not change what we depend on. lockFileMaintenance only refreshes transitive pins inside the existing constraints, and a rollback returns to a version that already ran here, usually because the newer one was withdrawn - holding either back helps nobody. stabilityDays and internalChecksFilter above still apply, so nothing merges before it has aged and its checks are green; the pep621 lock-file-maintenance rule below lifts the age for that one case.",
+      "description": "Automerge everything that does not change what we depend on. lockFileMaintenance only refreshes transitive pins inside the existing constraints, and a rollback returns to a version that already ran here, usually because the newer one was withdrawn - holding either back helps nobody. minimumReleaseAge and internalChecksFilter above still apply, so nothing merges before it has aged and its checks are green; the pep621 lock-file-maintenance rule below lifts the age for that one case.",
       "matchUpdateTypes": ["patch", "minor", "pin", "pinDigest", "digest", "bump", "lockFileMaintenance", "rollback"],
       "automerge": true
     },
     {
-      "description": "A Docker digest update has no release age to wait for. Renovate takes the age from the tag, and a tag such as php:8.5-alpine is pushed again whenever the publisher rebuilds it - php:8.5-alpine and composer:2 were both pushed on 2026-10-22 between 01:00 and 03:15 UTC - so the age measures the last rebuild, not a release. Where the registry returns no timestamp at all, minimumReleaseAgeBehaviour timestamp-required holds the update for good. Either way internalChecksFilter strict drops it from the branch: netresearch/phpbu-docker received no digest of its php base image after 2026-07-13, while its dependency dashboard listed the update. The digest still names the same tag the repository already chose, so this rule lifts the age only for digest updates; new versions keep the stabilityDays above.",
+      "description": "A Docker digest update has no release age to wait for. Renovate takes the age from the tag, and a tag such as php:8.5-alpine is pushed again whenever the publisher rebuilds it - php:8.5-alpine and composer:2 were both pushed on 2026-10-22 between 01:00 and 03:15 UTC - so the age measures the last rebuild, not a release. Where the registry returns no timestamp at all, minimumReleaseAgeBehaviour timestamp-required holds the update for good. Either way internalChecksFilter strict drops it from the branch: netresearch/phpbu-docker received no digest of its php base image after 2026-07-13, while its dependency dashboard listed the update. The digest still names the same tag the repository already chose, so this rule lifts the age only for digest updates; new versions keep the minimumReleaseAge above.",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
       "minimumReleaseAge": null
     },
     {
-      "description": "A new version of an image from a registry other than Docker Hub never ages. Renovate's docker datasource takes release timestamps only from Docker Hub (tag_last_pushed), so for these registries every new tag has none, and minimumReleaseAgeBehaviour timestamp-required (the default since Renovate 42) holds it for good while stabilityDays above is set. netresearch/moodle-docker listed ghcr.io/lufox-digital/ofelia 1.1.0 and ghcr.io/php/pie 1.5.5 under Pending Status Checks for ten and thirteen days until they were raised by hand in netresearch/moodle-docker#112. Such an update is now raised without the age, but a human takes the place of the three days: it does not automerge and carries the label the auto-merge workflow in netresearch/.github skips. Digest updates keep the rule above.",
+      "description": "A new version of an image from a registry other than Docker Hub never ages. Renovate's docker datasource takes release timestamps only from Docker Hub (tag_last_pushed), so for these registries every new tag has none, and minimumReleaseAgeBehaviour timestamp-required (the default since Renovate 42) holds it for good while minimumReleaseAge above is set. netresearch/moodle-docker listed ghcr.io/lufox-digital/ofelia 1.1.0 and ghcr.io/php/pie 1.5.5 under Pending Status Checks for ten and thirteen days until they were raised by hand in netresearch/moodle-docker#112. Such an update is now raised without the age, but a human takes the place of the three days: it does not automerge and carries the label the auto-merge workflow in netresearch/.github skips. Digest updates keep the rule above.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/**", "quay.io/**", "gcr.io/**", "mcr.microsoft.com/**", "registry.k8s.io/**", "public.ecr.aws/**"],
       "matchUpdateTypes": ["major", "minor", "patch"],
@@ -56,7 +56,7 @@
       "addLabels": ["deps-no-automerge"]
     },
     {
-      "description": "pep621 lock-file maintenance has no release age to wait for. Renovate deletes the lock file and lets uv re-lock it, so the update carries no release timestamp, and minimumReleaseAgeBehaviour timestamp-required (the default since Renovate 42) keeps renovate/stability-days pending for good while stabilityDays above is set. Renovate never merges such a pull request, and netresearch/.github's auto-merge-deps.yml counts the pending status as a check that has not finished. Every open lock-file-maintenance pull request in the org was held this way on 2026-11-07: netresearch/pagerangers-skill#54 since 2026-08-08, netresearch/t3x-nr-llm#1197 since 2026-10-31, netresearch/coding_agent_cli_toolset#191 and netresearch/jira-to-openproject#332 since 2026-11-02, all of them uv.lock refreshes. Renovate's own security:minimumReleaseAge presets set minimumReleaseAge to null for lockFileMaintenance for the same reason. The refreshed versions stay inside the constraints pyproject.toml sets and still have to pass the repository's checks; they do not wait three days.",
+      "description": "pep621 lock-file maintenance has no release age to wait for. Renovate deletes the lock file and lets uv re-lock it, so the update carries no release timestamp, and minimumReleaseAgeBehaviour timestamp-required (the default since Renovate 42) keeps renovate/stability-days pending for good while minimumReleaseAge above is set. Renovate never merges such a pull request, and netresearch/.github's auto-merge-deps.yml counts the pending status as a check that has not finished. Every open lock-file-maintenance pull request in the org was held this way on 2026-11-07: netresearch/pagerangers-skill#54 since 2026-08-08, netresearch/t3x-nr-llm#1197 since 2026-10-31, netresearch/coding_agent_cli_toolset#191 and netresearch/jira-to-openproject#332 since 2026-11-02, all of them uv.lock refreshes. Renovate's own security:minimumReleaseAge presets set minimumReleaseAge to null for lockFileMaintenance for the same reason. The refreshed versions stay inside the constraints pyproject.toml sets and still have to pass the repository's checks; they do not wait three days.",
       "matchManagers": ["pep621"],
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAge": null
@@ -67,16 +67,22 @@
       "addLabels": ["deps-no-automerge"]
     },
     {
-      "description": "A TYPO3 major is a framework-support decision, not an update decision. The constraint in composer.json states which core versions an extension is built and tested against, so widening it is a release-planning act that needs a CI matrix cell, a version sweep across ext_emconf.php, guides.xml and the documentation, and someone who owns the outcome. Renovate splits that one decision into one pull request per typo3/cms-* package - t3x-contexts_geolocation got four on 2026-09-18, each mergeable on its own, and merging any of them would have claimed v14 support nobody decided on. It also gets it wrong inside a major that IS supported: t3x-nr-passkeys-be#145 proposed adding || ^14.0 next to an existing ^14.3, lowering the floor to a version that was never built against. The update stays visible on the dependency dashboard and can be started from there once the support decision has been made. vulnerabilityAlerts above uses force and overrides this, and patches and minors inside the supported majors are untouched.",
+      "description": "A TYPO3 major is a framework-support decision, not an update decision. The constraint in composer.json states which core versions an extension is built and tested against, so widening it is a release-planning act that needs a CI matrix cell, a version sweep across ext_emconf.php, guides.xml and the documentation, and someone who owns the outcome. Renovate splits that one decision into one pull request per typo3/cms-* package - t3x-contexts_geolocation got four on 2026-09-18, each mergeable on its own, and merging any of them would have claimed v14 support nobody decided on. It also gets it wrong inside a major that IS supported: t3x-nr-passkeys-be#145 proposed adding || ^14.0 next to an existing ^14.3, lowering the floor to a version that was never built against. So Renovate proposes no TYPO3 major at all, also not on the dependency dashboard: ticking an entry there would only produce the same per-package constraint change without the matrix cell and the version sweep. The maintainer raises the range by hand once the support decision has been made. vulnerabilityAlerts above is applied with force and sets enabled: true, so a security fix still arrives; patches and minors inside the supported majors are untouched.",
       "matchPackageNames": ["typo3/cms-**", "typo3/testing-framework"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "A PHPUnit major follows the framework, not the code. In a TYPO3 extension typo3/testing-framework decides which PHPUnit runs: 8.x accepts ^10.1 || ^11.0 and serves TYPO3 12/13, 9.5 and later add ^13.0.2 but serve only TYPO3 13/14. t3x-contexts_wurfl#59 proposed adding || ^13.0 to an extension that still claims TYPO3 12, where no installable testing-framework accepts PHPUnit 13. So the PHPUnit major is decided together with the supported core range, through the rule above. The same holds for other framework projects, where the framework's test suite pins PHPUnit. PHPUnit is also used by packages that no framework pins, so a PHPUnit major stays listed on the dependency dashboard and starts from there once someone ticks it; the major rule above labels the pull request deps-no-automerge, so it never merges on its own. vulnerabilityAlerts above is applied with force and overrides this.",
+      "matchPackageNames": ["phpunit/phpunit"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
     },
     {
-      "description": "A PHPUnit major follows the framework, not the code. In a TYPO3 extension typo3/testing-framework decides which PHPUnit runs: 8.x accepts ^10.1 || ^11.0 and serves TYPO3 12/13, 9.5 and later add ^13.0.2 but serve only TYPO3 13/14. t3x-contexts_wurfl#59 proposed adding || ^13.0 to an extension that still claims TYPO3 12, where no installable testing-framework accepts PHPUnit 13. So the PHPUnit major is decided together with the supported core range, through the rule above. The same holds for other framework projects, where the framework's test suite pins PHPUnit. saschaegerer/phpstan-typo3 follows the core the same way: 2.x requires typo3/cms-core ^13.4.3, 3.1 requires ^14.0, so t3x-nr-llm-compat#11 silently moved its solver test environment from TYPO3 13.4 to 14.3. vulnerabilityAlerts above uses force and overrides this.",
-      "matchPackageNames": ["phpunit/phpunit", "saschaegerer/phpstan-typo3"],
+      "description": "A phpstan-typo3 major targets exactly one TYPO3 major: 2.x requires typo3/cms-core ^13.4.3, 3.1 requires ^14.0, so t3x-nr-llm-compat#11 silently moved its solver test environment from TYPO3 13.4 to 14.3. It is part of the TYPO3 support decision above and is raised by hand together with it, so Renovate proposes none. vulnerabilityAlerts above is applied with force and sets enabled: true, so a security fix still arrives.",
+      "matchPackageNames": ["saschaegerer/phpstan-typo3"],
       "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
+      "enabled": false
     },
     {
       "description": "Guzzle majors move as one stack. guzzlehttp/oauth-subscriber 0.9.6 requires guzzle ^7.15.5 and 1.0.1 requires guzzle ^8.1 with psr7 ^3.1 and promises ^3.0.2, so neither major resolves on its own. Split into one pull request per package, timetracker#812 (guzzle 8) and #813 (oauth-subscriber 1) both failed composer.lock resolution and only a hand-made combined update (#836) could land them. One group gives Renovate a single composer update over every guzzlehttp/* major at once.",
@@ -85,18 +91,19 @@
       "groupName": "guzzle major"
     },
     {
-      "description": "Digest updates are grouped into one pull request per repository, which Renovate creates only on Monday before 05:00.A digest names the same tag the repository already chose, and it moves whenever the publisher rebuilds that tag (php:8.5-cli, alpine:3.x) or re-points a major action tag (actions/checkout v7). One pull request per rebuild per repository put a stream of automerged pull requests across the org that nobody reviews, so batching them loses nothing. Security fixes are unaffected: vulnerabilityAlerts ignore this schedule.",
+      "description": "Digest updates are grouped into one pull request per repository, which Renovate creates only on Monday before 05:00. A digest names the same tag the repository already chose, and it moves whenever the publisher rebuilds that tag (php:8.5-cli, alpine:3.x) or re-points a major action tag (actions/checkout v7). One pull request per rebuild per repository put a stream of automerged pull requests across the org that nobody reviews, so batching them loses nothing. Security fixes are unaffected: vulnerabilityAlerts ignore this schedule.",
       "matchUpdateTypes": ["digest", "pinDigest"],
       "groupName": "digest updates",
       "groupSlug": "digest-updates",
       "schedule": ["* 0-4 * * 1"]
     },
     {
-      "description": "The php constraint in composer.json is a support decision, not a dependency update. It states which PHP versions a package is built and tested against, so changing it belongs to release planning together with the CI matrix, like the TYPO3 and PHPUnit majors above. Renovate treats it as an ordinary dependency and the automerge rule above merges the result: lufox-digital/config-fields-m2#23 replaced ~8.3.0||~8.4.0||~8.5.0 with the exact version 8.6.0 two minutes after #22 had restored the range on 2026-12-14, so the package required PHP 8.6.0 and nothing else (#19 had done the same on 2026-11-26). sdk-api-central-station#44 and sdk-api-universal-messenger#6 moved their upper bounds the same way. Every php update now waits on the dependency dashboard and never automerges.",
+      "description": "The php constraint in composer.json is a support decision, not a dependency update. It states which PHP versions a package is built and tested against, so changing it belongs to release planning together with the CI matrix, like the TYPO3 and PHPUnit majors above, and the maintainer makes that change by hand. Renovate cannot make it correctly: it reads php as a version from the tags of containerbase/php-prebuild and writes a bare version over the range. lufox-digital/config-fields-m2#23 replaced ~8.3.0||~8.4.0||~8.5.0 with the exact version 8.6.0 two minutes after #22 had restored the range on 2026-12-14, so the package required PHP 8.6.0 and nothing else (#19 had done the same on 2026-11-26); sdk-api-central-station#44 and sdk-api-universal-messenger#6 moved their upper bounds the same way. Holding the update for dashboard approval with automerge false did not close the gap either: #23 was merged by the auto-merge workflow in lufox-digital/.github, which merges every Renovate pull request that carries no deps-no-automerge label, so a ticked entry would have merged the same change unreviewed. Renovate therefore proposes no php update at all. A repository that switches php back on with its own rule still gets no automerge and the deps-no-automerge label, so the auto-merge workflow leaves the pull request to a human.",
       "matchManagers": ["composer"],
       "matchDepNames": ["php"],
-      "dependencyDashboardApproval": true,
-      "automerge": false
+      "enabled": false,
+      "automerge": false,
+      "addLabels": ["deps-no-automerge"]
     }
   ]
 }
