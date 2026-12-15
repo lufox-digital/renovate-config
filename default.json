@@ -102,28 +102,6 @@
       "matchManagers": ["composer"],
       "matchDepNames": ["php"],
       "enabled": false
-    },
-    {
-      "description": "Keep the patch releases of the runtime a repository already runs separate from a switch to the next minor. Renovate offers only the highest non-major version by default, so once php 8.6.0 exists php:8.5.1-cli would get only the 8.6.0 pull request, which the rule below holds for a human, and never the 8.5.2 fix. With separate branches the patch keeps merging on its own. separateMinorPatch is decided before the update type is known, so this rule carries no matchUpdateTypes.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/^(docker\\.io\\/)?(library\\/)?(php|node|python)$/"],
-      "separateMinorPatch": true
-    },
-    {
-      "description": "A new minor or major of a runtime base image switches the runtime the code runs on. Under Docker versioning php:8.5-cli to php:8.6-cli and python:3.13 to python:3.14 are minor updates, so the automerge rule above merges them after the release age, and without a label the auto-merge workflow in lufox-digital/.github merges them as well. Which PHP or Python version a repository runs is the maintainer's decision, so such an update is still raised but never merges on its own and carries the deps-no-automerge label. Patch tags and digests of the chosen tag are untouched.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/^(docker\\.io\\/)?(library\\/)?(php|python)$/"],
-      "matchUpdateTypes": ["major", "minor"],
-      "automerge": false,
-      "addLabels": ["deps-no-automerge"]
-    },
-    {
-      "description": "Node.js counts its release lines by major: node:22.11.0 to node:22.12.0 stays on Node 22, and Node publishes security fixes only on the newest minor of a line, so holding minors would cut a repository off from them. For node only a new major switches the runtime, so only the major is held for a human and labelled; minors and patches keep automerging.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/^(docker\\.io\\/)?(library\\/)?node$/"],
-      "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "addLabels": ["deps-no-automerge"]
     }
   ]
 }
