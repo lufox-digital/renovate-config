@@ -73,8 +73,14 @@
       "enabled": false
     },
     {
-      "description": "A PHPUnit major follows the framework, not the code. In a TYPO3 extension typo3/testing-framework decides which PHPUnit runs: 8.x accepts ^10.1 || ^11.0 and serves TYPO3 12/13, 9.5 and later add ^13.0.2 but serve only TYPO3 13/14. t3x-contexts_wurfl#59 proposed adding || ^13.0 to an extension that still claims TYPO3 12, where no installable testing-framework accepts PHPUnit 13. So the PHPUnit major is decided together with the supported core range, through the rule above. The same holds for other framework projects, where the framework's test suite pins PHPUnit. saschaegerer/phpstan-typo3 follows the core the same way: 2.x requires typo3/cms-core ^13.4.3, 3.1 requires ^14.0, so t3x-nr-llm-compat#11 silently moved its solver test environment from TYPO3 13.4 to 14.3. Like the TYPO3 major, these majors are raised by hand as part of that decision, and Renovate proposes none. vulnerabilityAlerts above is applied with force and sets enabled: true, so a security fix still arrives.",
-      "matchPackageNames": ["phpunit/phpunit", "saschaegerer/phpstan-typo3"],
+      "description": "A PHPUnit major follows the framework, not the code. In a TYPO3 extension typo3/testing-framework decides which PHPUnit runs: 8.x accepts ^10.1 || ^11.0 and serves TYPO3 12/13, 9.5 and later add ^13.0.2 but serve only TYPO3 13/14. t3x-contexts_wurfl#59 proposed adding || ^13.0 to an extension that still claims TYPO3 12, where no installable testing-framework accepts PHPUnit 13. So the PHPUnit major is decided together with the supported core range, through the rule above. The same holds for other framework projects, where the framework's test suite pins PHPUnit. PHPUnit is also used by packages that no framework pins, so a PHPUnit major stays listed on the dependency dashboard and starts from there once someone ticks it; the major rule above labels the pull request deps-no-automerge, so it never merges on its own. vulnerabilityAlerts above is applied with force and overrides this.",
+      "matchPackageNames": ["phpunit/phpunit"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "A phpstan-typo3 major targets exactly one TYPO3 major: 2.x requires typo3/cms-core ^13.4.3, 3.1 requires ^14.0, so t3x-nr-llm-compat#11 silently moved its solver test environment from TYPO3 13.4 to 14.3. It is part of the TYPO3 support decision above and is raised by hand together with it, so Renovate proposes none. vulnerabilityAlerts above is applied with force and sets enabled: true, so a security fix still arrives.",
+      "matchPackageNames": ["saschaegerer/phpstan-typo3"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
@@ -96,6 +102,12 @@
       "matchManagers": ["composer"],
       "matchDepNames": ["php"],
       "enabled": false
+    },
+    {
+      "description": "Keep the patch releases of the runtime a repository already runs separate from a switch to the next minor. Renovate offers only the highest non-major version by default, so once php 8.6.0 exists php:8.5.1-cli would get only the 8.6.0 pull request, which the rule below holds for a human, and never the 8.5.2 fix. With separate branches the patch keeps merging on its own. separateMinorPatch is decided before the update type is known, so this rule carries no matchUpdateTypes.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^(docker\\.io\\/)?(library\\/)?(php|node|python)$/"],
+      "separateMinorPatch": true
     },
     {
       "description": "A new minor or major of a runtime base image switches the runtime the code runs on. Under Docker versioning php:8.5-cli to php:8.6-cli and python:3.13 to python:3.14 are minor updates, so the automerge rule above merges them after the release age, and without a label the auto-merge workflow in lufox-digital/.github merges them as well. Which PHP, Node.js or Python version a repository runs is the maintainer's decision, so such an update is still raised but never merges on its own and carries the deps-no-automerge label. Patch tags and digests of the chosen tag are untouched.",
