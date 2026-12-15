@@ -42,26 +42,26 @@ jobs:
           persist-credentials: false
 
       # The runner image's DEFAULT Node.js is 22 (`node.default` in
-      # actions/runner-images toolset-2404.json), while renovate 44.x declares
-      # `engines.node: ^24.11.0`. npm only warns on an engine mismatch instead
-      # of refusing to run, so a bare `npx` would silently execute the
-      # validator on an unsupported runtime. Pin the runtime instead.
+      # actions/runner-images toolset-2404.json), while renovate 45.x declares
+      # `engines.node: ^24.22.3 || ^26.13.1`. npm only warns on an engine
+      # mismatch instead of refusing to run, so a bare `npx` would silently
+      # execute the validator on an unsupported runtime. Set the runtime instead.
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
 
       - name: Validate presets
         env:
-          # Pinned deliberately, NOT floating on `latest`. A bare
+          # The newest release, named explicitly. A bare
           # `npx --package renovate ...` resolves through the npx cache and can
           # land on a years-old release: 37.440.7 rejects `platformCommit:
           # "enabled"` with `should be boolean`, because that option only became
-          # the string enum `auto | disabled | enabled` later. The preset is
-          # correct and the failure would be a false one, so the validator's
-          # version is part of the gate's definition. Bump this line together
-          # with any preset option that needs a newer schema.
-          RENOVATE_VERSION: "44.17.2"
+          # the string enum `auto | disabled | enabled` later. `latest` makes npx
+          # resolve the dist-tag on the registry instead, so the validator knows
+          # every option the presets can use. When a new release turns this job
+          # red, fix the finding; do not pin the version.
+          RENOVATE_VERSION: "latest"
         # `--no-global`: when config files are passed as arguments, the
         # validator treats them as global self-hosted configuration by default.
         # These two files are repo-level shared presets, so they must be
