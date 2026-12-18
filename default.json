@@ -24,15 +24,19 @@
     }
   },
   "npm": {
-    "description": "Renovate's npm manager tracks only the dependencies a package.json declares, so a transitive pin in package-lock.json is never raised and lockFileMaintenance, which would refresh it, is off by default. In December 2026 the open Dependabot alerts of t3x-nr-llm, t3x-rte_ckeditor_image, t3x-nr-mcp-agent and t3x-cowriter named such pins, and each lock file had to be refreshed by hand. Weekly lock maintenance re-creates the lock file inside the ranges package.json sets.",
+    "description": "Renovate's npm manager tracks only the dependencies a package.json declares, so a transitive pin in package-lock.json is never raised and lockFileMaintenance, which would refresh it, is off by default. In December 2026 the open Dependabot alerts of t3x-nr-llm, t3x-rte_ckeditor_image, t3x-nr-mcp-agent and t3x-cowriter named such pins, and each lock file had to be refreshed by hand. Weekly lock maintenance re-creates the lock file inside the ranges package.json sets. It gets its own branch: Renovate puts the lock maintenance of all managers into one branch and takes that branch's settings from its first update, so in a repository with a uv.lock the pep621 rule below (minimumReleaseAge null) could otherwise switch off --before for npm.",
     "lockFileMaintenance": {
-      "enabled": true
+      "enabled": true,
+      "branchTopic": "js-lock-file-maintenance",
+      "commitMessageAction": "JavaScript lock file maintenance"
     }
   },
   "bun": {
-    "description": "The same gap as npm above, for bun.lock: Renovate's bun manager replaces the npm manager for a package.json next to a bun.lock, so it needs its own switch. node-magento-eqp, node-red-contrib-magento-eqp and usercentrics-widgets had their transitive pins refreshed by hand in December 2026.",
+    "description": "The same gap as npm above, for bun.lock: Renovate's bun manager replaces the npm manager for a package.json next to a bun.lock, so it needs its own switch. node-magento-eqp, node-red-contrib-magento-eqp and usercentrics-widgets had their transitive pins refreshed by hand in December 2026. It shares the npm branch topic, so npm and bun lock files are refreshed together and apart from pep621.",
     "lockFileMaintenance": {
-      "enabled": true
+      "enabled": true,
+      "branchTopic": "js-lock-file-maintenance",
+      "commitMessageAction": "JavaScript lock file maintenance"
     }
   },
   "vulnerabilityAlerts": {
