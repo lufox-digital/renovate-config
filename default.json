@@ -113,11 +113,24 @@
       "groupName": "guzzle major"
     },
     {
-      "description": "Digest updates are grouped into one pull request per repository, which Renovate creates only on Monday before 05:00. A digest names the same tag the repository already chose, and it moves whenever the publisher rebuilds that tag (php:8.5-cli, alpine:3.x) or re-points a major action tag (actions/checkout v7). One pull request per rebuild per repository put a stream of automerged pull requests across the org that nobody reviews, so batching them loses nothing. Security fixes are unaffected: vulnerabilityAlerts ignore this schedule.",
+      "description": "Combine eligible hook updates in the same Renovate run without waiting for another hook or a calendar window.",
+      "matchManagers": ["pre-commit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "pre-commit hooks"
+    },
+    {
+      "description": "Keep browser tests separate from unrelated JavaScript tooling.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": ["@playwright/test", "playwright", "playwright-core", "@axe-core/playwright"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Playwright tests"
+    },
+    {
+      "description": "Group eligible digest updates on each run so a new pin never has to wait for Monday.",
       "matchUpdateTypes": ["digest", "pinDigest"],
       "groupName": "digest updates",
-      "groupSlug": "digest-updates",
-      "schedule": ["* 0-4 * * 1"]
+      "groupSlug": "digest-updates"
     },
     {
       "description": "The php constraint in composer.json is a support decision, not a dependency update. It states which PHP versions a package is built and tested against, so changing it belongs to release planning together with the CI matrix, like the TYPO3 and PHPUnit majors above, and the maintainer makes that change by hand. Renovate reads php as a version from the tags of containerbase/php-prebuild and rewrites the range, and any range it writes promises PHP versions the CI matrix never ran. lufox-digital/config-fields-m2#23 replaced ~8.3.0||~8.4.0||~8.5.0 with the exact version 8.6.0 two minutes after #22 had restored the range on 2026-12-14, so the package required PHP 8.6.0 and nothing else (#19 had done the same on 2026-11-26); sdk-api-central-station#44 and sdk-api-universal-messenger#6 replaced >=8.1.0 <8.4.0 and >=8.2.0 <8.5.0 with <8.7.0 and <8.6.0, which dropped the lower bound. Holding the update for dashboard approval with automerge false did not close the gap either: #23 was merged by the auto-merge workflow in lufox-digital/.github, which merges every Renovate pull request that carries no deps-no-automerge label, so a ticked entry would have merged the same change unreviewed. Renovate therefore proposes no php update at all. A repository that switches php back on with its own rule still gets no automerge and the deps-no-automerge label, so the auto-merge workflow leaves the pull request to a human.",
