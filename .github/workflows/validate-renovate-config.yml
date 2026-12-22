@@ -41,6 +41,18 @@ jobs:
         with:
           persist-credentials: false
 
+      # A held label without `automerge: false` is no hold: a repository whose own
+      # renovate.json says `automerge: true` at the top level then gets a labelled
+      # pull request on which Renovate itself arms auto-merge.
+      - name: Check that every held update is also excluded from automerge
+        run: |
+          jq -e '
+            [.packageRules[]
+             | select((.addLabels // []) | any(. == "deps-no-automerge" or . == "deps-major"))] as $held
+            | ($held | length > 0) and all($held[]; .automerge == false)
+          ' default.json ||
+            { echo "::error file=default.json::every packageRule that adds a hold label needs \"automerge\": false"; exit 1; }
+
       # The runner image's DEFAULT Node.js is 22 (`node.default` in
       # actions/runner-images toolset-2404.json), while renovate 45.x declares
       # `engines.node: ^24.22.3 || ^26.13.1`. npm only warns on an engine
