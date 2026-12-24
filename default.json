@@ -92,6 +92,14 @@
       "addLabels": ["deps-no-automerge"]
     },
     {
+      "description": "The rule above leaves skill-repo-skill out only for the sake of its pre-commit hooks, which the last rule of this file raises once across a major. Through any other manager a major or a replacement of it waits for a person like every other package.",
+      "matchManagers": ["!pre-commit"],
+      "matchPackageNames": ["lufox-digital/skill-repo-skill", "netresearch/skill-repo-skill"],
+      "matchUpdateTypes": ["major", "replacement"],
+      "automerge": false,
+      "addLabels": ["deps-no-automerge"]
+    },
+    {
       "description": "A TYPO3 major is a framework-support decision, not an update decision. The constraint in composer.json states which core versions an extension is built and tested against, so widening it is a release-planning act that needs a CI matrix cell, a version sweep across ext_emconf.php, guides.xml and the documentation, and someone who owns the outcome. Renovate splits that one decision into one pull request per typo3/cms-* package - t3x-contexts_geolocation got four on 2026-09-18, each mergeable on its own, and merging any of them would have claimed v14 support nobody decided on. It also gets it wrong inside a major that IS supported: t3x-nr-passkeys-be#145 proposed adding || ^14.0 next to an existing ^14.3, lowering the floor to a version that was never built against. So Renovate proposes no TYPO3 major at all, also not on the dependency dashboard: ticking an entry there would only produce the same per-package constraint change without the matrix cell and the version sweep. The maintainer raises the range by hand once the support decision has been made. vulnerabilityAlerts above is applied with force and sets enabled: true, so a security fix still arrives; patches and minors inside the supported majors are untouched.",
       "matchPackageNames": ["typo3/cms-**", "typo3/testing-framework"],
       "matchUpdateTypes": ["major"],
