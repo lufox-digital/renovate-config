@@ -140,6 +140,12 @@
       "enabled": false,
       "automerge": false,
       "addLabels": ["deps-no-automerge"]
+    },
+    {
+      "description": "The skill-repo-skill hooks are a local preview of a check that CI runs anyway: every public repository that pins the hook also calls validate.yml from skill-repo-skill at @main (all 35 that are not archived, on 2026-12-24), so CI applies the newest validator whatever the rev of the hook says. A pull request that only raises that rev therefore changes nothing CI enforces, but it costs a full pipeline on the pull request, one in the merge queue and one on main. Renovate opened 279 such pull requests in the organisation from 2026-12-08 to 2026-12-23. Renovate therefore proposes no update of this hook, majors included. A rev that has grown too old can refuse a commit that CI accepts (lufox-digital/skill-repo-skill#252); pre-commit autoupdate --bleeding-edge --repo with the repo URL exactly as the config states it raises it by hand to the commit on main that CI uses. Both owner names are listed because some repositories still pin the former one. The other hooks of a .pre-commit-config.yaml keep their updates.",
+      "matchManagers": ["pre-commit"],
+      "matchPackageNames": ["lufox-digital/skill-repo-skill", "netresearch/skill-repo-skill"],
+      "enabled": false
     }
   ]
 }
