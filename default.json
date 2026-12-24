@@ -86,6 +86,15 @@
     },
     {
       "description": "Mark what a human has to look at, so machinery downstream can tell it apart. A major can break callers; a replacement swaps the dependency for a differently named successor, so the identity of what we depend on changes. Neither is covered by the automerge rule above, but that is a decision only Renovate knows about: nothing on the pull request says which update type it carries, and the auto-merge workflow in netresearch/.github consequently merged them anyway, overriding this policy. The label makes the distinction visible to anything that reads the pull request. automerge false belongs to the label: a repository that sets automerge true at the top level of its own renovate.json otherwise gets a labelled pull request on which Renovate itself arms auto-merge, as on lufox-digital/sdk-api-universal-messenger#59.",
+      "matchPackageNames": ["!lufox-digital/skill-repo-skill", "!netresearch/skill-repo-skill"],
+      "matchUpdateTypes": ["major", "replacement"],
+      "automerge": false,
+      "addLabels": ["deps-no-automerge"]
+    },
+    {
+      "description": "The rule above leaves skill-repo-skill out only for the sake of its pre-commit hooks, which the last rule of this file raises once across a major. Through any other manager a major or a replacement of it waits for a person like every other package.",
+      "matchManagers": ["!pre-commit"],
+      "matchPackageNames": ["lufox-digital/skill-repo-skill", "netresearch/skill-repo-skill"],
       "matchUpdateTypes": ["major", "replacement"],
       "automerge": false,
       "addLabels": ["deps-no-automerge"]
@@ -143,10 +152,12 @@
       "addLabels": ["deps-no-automerge"]
     },
     {
-      "description": "The skill-repo-skill hooks are a local preview of a check that CI runs anyway: every public repository that pins the hook also calls validate.yml from skill-repo-skill at @main (all 35 that are not archived, on 2026-12-24), so CI applies the newest validator whatever the rev of the hook says. A pull request that only raises that rev therefore changes nothing CI enforces, but it costs a full pipeline on the pull request, one in the merge queue and one on main. Renovate opened 279 such pull requests in the organisation from 2026-12-08 to 2026-12-23. Renovate therefore proposes no update of this hook, majors included. A rev that has grown too old can refuse a commit that CI accepts (lufox-digital/skill-repo-skill#252); pre-commit autoupdate --bleeding-edge --repo with the repo URL exactly as the config states it raises it by hand to the commit on main that CI uses. Both owner names are listed because some repositories still pin the former one. The other hooks of a .pre-commit-config.yaml keep their updates.",
+      "description": "The skill-repo-skill hooks are a local preview of a check that CI runs anyway: every public repository that pins the hook also calls validate.yml from skill-repo-skill at @main (all 35 that are not archived, on 2026-12-24), so CI applies the newest validator whatever the rev of the hook says. A pull request that only raises that rev changes nothing CI enforces, but it costs a full pipeline on the pull request, one in the merge queue and one on main. Renovate opened 279 such pull requests in the organisation from 2026-12-08 to 2026-12-23. Since version 5.1.0 the hook fetches the check script from main at run time (lufox-digital/skill-repo-skill#557), so a rev at 5.1.0 or later stays current by itself. allowedVersions therefore names exactly 5.1.0: a repository below it gets one last update, and no later release is proposed. A repository without this preset, or with a commit hash as rev, gets nothing from this rule and is raised by hand. Raise the version here only when the launcher script itself or the hook definitions change. The update skips the release age and automerges, also across a major, which is why the major rule above excludes the package: its label would stay on the pull request. Both owner names are listed because some repositories still pin the former one. The other hooks of a .pre-commit-config.yaml keep their updates.",
       "matchManagers": ["pre-commit"],
       "matchPackageNames": ["lufox-digital/skill-repo-skill", "netresearch/skill-repo-skill"],
-      "enabled": false
+      "allowedVersions": "5.1.0",
+      "minimumReleaseAge": null,
+      "automerge": true
     }
   ]
 }
