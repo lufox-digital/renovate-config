@@ -138,6 +138,22 @@
       "groupName": "Playwright tests"
     },
     {
+      "description": "Renovate leaves indirect Go modules disabled by default, so a transitive golang.org/x module is never raised. golang.org/x/net holds a copy of the HTTP/2 code of the standard library, and a vulnerability there needs both parts updated. lufox-digital/raybeam had golang.org/x/net as an indirect line only: its required govulncheck stayed red on main from 2026-12-13, and every open Renovate pull request stayed blocked with it. The rule covers only the modules of the Go project itself, not every indirect module, which keeps the number of pull requests small. Pseudo-versions (v0.0.0-<date>-<commit>, for example golang.org/x/telemetry) stay out, because they change with every commit. Other indirect modules still need govulncheck and a person.",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "matchPackageNames": ["golang.org/x/**"],
+      "matchCurrentVersion": "!/^v0\\.0\\.0-/",
+      "enabled": true
+    },
+    {
+      "description": "The Go version and golang.org/x move in one pull request. The HTTP/2 code stands in both, so govulncheck stays red when only one of them is raised, and two separate pull requests block each other. The datasources cover the toolchain line of go.mod and a .go-version file that a repository tracks with its own regex manager.",
+      "matchDatasources": ["go", "golang-version"],
+      "matchPackageNames": ["go", "golang.org/x/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Go toolchain and golang.org/x",
+      "groupSlug": "go-toolchain"
+    },
+    {
       "description": "Group eligible digest updates on each run so a new pin never has to wait for Monday.",
       "matchUpdateTypes": ["digest", "pinDigest"],
       "groupName": "digest updates",
