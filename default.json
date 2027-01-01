@@ -53,7 +53,7 @@
       "allowedVersions": "!/^(1\\.14\\.1|0\\.30\\.4)$/"
     },
     {
-      "description": "Automerge everything that does not change what we depend on. lockFileMaintenance only refreshes transitive pins inside the existing constraints, and a rollback returns to a version that already ran here, usually because the newer one was withdrawn - holding either back helps nobody. minimumReleaseAge and internalChecksFilter above still apply, so nothing merges before it has aged and its checks are green; the two lock-file-maintenance rules below say how the age applies to pep621, npm and bun.",
+      "description": "Automerge everything that does not change what we depend on. lockFileMaintenance only refreshes transitive pins inside the existing constraints, and a rollback returns to a version that already ran here, usually because the newer one was withdrawn - holding either back helps nobody. minimumReleaseAge and internalChecksFilter above still apply, so nothing merges before it has aged and its checks are green; the lock-file-maintenance rules below say how the age applies to pep621, npm, bun and Composer.",
       "matchUpdateTypes": ["patch", "minor", "pin", "pinDigest", "digest", "bump", "lockFileMaintenance", "rollback"],
       "automerge": true
     },
@@ -81,6 +81,12 @@
     {
       "description": "npm and bun lock-file maintenance carries no release timestamp either, so it would stay pending like the pep621 one above. This rule lets it proceed without a timestamp instead of setting minimumReleaseAge to null, because Renovate passes the age to npm as --before=<date> only while minimumReleaseAge is set: npm then locks no version younger than three days. If a range in package.json can be met only by a younger version, npm fails with ETARGET and Renovate repeats the whole run without --before, so that refresh can hold other young versions too. Renovate passes no age to bun, so a refreshed bun.lock can hold versions published the same day unless the repository sets install.minimumReleaseAge in its bunfig.toml. pnpm and Yarn, which the npm manager also covers, apply only the age their own configuration sets, because the preset does not turn on minimumReleaseAgePackageManagerSync.",
       "matchManagers": ["npm", "bun"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "A composer.lock refresh carries no release timestamp either, so renovate/stability-days stays pending for good while minimumReleaseAge above is set, and neither Renovate nor the auto-merge workflow merges it. On 2027-01-01 lufox-digital/phpbu-docker#212 had waited this way since 2026-11-09 and lufox-digital/typo3-demo#648 since 2026-12-21, the two repositories that switch the refresh on for Composer. Composer has no option that leaves out young versions, so a refreshed composer.lock can hold versions published the same day; they stay inside the constraints of composer.json and still have to pass the repository's checks. This preset does not switch the refresh on for Composer.",
+      "matchManagers": ["composer"],
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
